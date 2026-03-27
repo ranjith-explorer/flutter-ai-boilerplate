@@ -1,0 +1,74 @@
+#:schema https://developers.openai.com/codex/config-schema.json
+
+# NambaCash — Codex CLI Configuration
+#
+# Flutter personal finance advisor app.
+# For full project context see: AGENTS.md and CLAUDE.md
+#
+# Copy to ~/.codex/config.toml for global defaults,
+# or keep here as project-local settings.
+
+approval_policy = "on-request"
+sandbox_mode    = "workspace-write"
+web_search      = "live"
+
+# MCP servers
+[mcp_servers.context7]
+command = "npx"
+args    = ["-y", "@upstash/context7-mcp@latest"]
+# Use for: Flutter, Riverpod, Firebase SDK, Dart package docs
+
+[mcp_servers.sequential-thinking]
+command = "npx"
+args    = ["-y", "@modelcontextprotocol/server-sequential-thinking"]
+# Use for: tax regime logic, SIP projections, net worth calculations
+
+[mcp_servers.memory]
+command = "npx"
+args    = ["-y", "@modelcontextprotocol/server-memory"]
+# Use for: persisting architectural decisions across sessions
+
+[mcp_servers.playwright]
+command = "npx"
+args    = ["-y", "@playwright/mcp@latest", "--extension"]
+# Use for: E2E testing of Flutter Web target
+
+[mcp_servers.filesystem]
+command = "npx"
+args    = ["-y", "@modelcontextprotocol/server-filesystem", "."]
+# Use for: project file operations, boilerplate generation
+
+# Multi-agent (experimental as of March 2026)
+[features]
+multi_agent = true
+
+# Agent thread limits
+[agents]
+max_threads = 6
+max_depth   = 1
+
+# flutter-explorer: read-only Flutter codebase analysis
+[agents.flutter-explorer]
+description = "Read-only Flutter/Dart codebase explorer — traces widget trees, Riverpod provider graphs, and domain layers before proposing changes."
+config_file = "agents/flutter-explorer.toml"
+
+# flutter-reviewer: code quality focused on Flutter/Dart
+[agents.flutter-reviewer]
+description = "Flutter/Dart code reviewer — Riverpod patterns, widget decomposition, performance, clean architecture compliance."
+config_file = "agents/flutter-reviewer.toml"
+
+# security-reviewer: fintech security focused
+[agents.security-reviewer]
+description = "Fintech security reviewer — Firestore rules, auth flows, local encrypted storage, monetary input validation."
+config_file = "agents/security-reviewer.toml"
+
+# Profiles
+[profiles.strict]
+approval_policy = "on-request"
+sandbox_mode    = "read-only"
+web_search      = "cached"
+
+[profiles.yolo]
+approval_policy = "never"
+sandbox_mode    = "workspace-write"
+web_search      = "live"

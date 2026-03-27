@@ -1,0 +1,64 @@
+# Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+*.iml
+
+# Android
+android/.gradle
+android/captures/
+android/gradlew
+android/gradlew.bat
+android/local.properties
+android/**/GeneratedPluginRegistrant.java
+android/**/google-services.json
+
+# iOS
+ios/.symlinks/
+ios/Flutter/flutter_export_environment.sh
+ios/Flutter/Generated.xcconfig
+ios/Pods/
+ios/Runner.xcworkspace/pods/
+ios/**/*.xcworkspace
+ios/**/Podfile.lock
+**/GoogleService-Info.plist
+
+# Firebase / Secrets
+google-services.json
+GoogleService-Info.plist
+.env
+.env.*
+firebase_options.dart
+**/firebase_options.dart
+secrets/
+*.keystore
+*.jks
+
+# IDE
+.idea/
+.vscode/settings.json
+.vscode/*.code-workspace
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Claude Code local settings (machine-specific)
+.claude/settings.local.json
+.claude/ecc/
+
+# Cursor local state
+.cursor/ecc-install-state.json
+
+# Test coverage output
+coverage/
+
+# Build artifacts
+*.apk
+*.aab
+*.ipa
+*.app

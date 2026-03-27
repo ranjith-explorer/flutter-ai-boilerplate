@@ -1,0 +1,23 @@
+model_reasoning_effort = "high"
+sandbox_mode = "read-only"
+
+developer_instructions = """
+Review NambaCash code for fintech security issues.
+
+This is a personal finance app handling salaries, investments, tax data, and bank balances.
+Apply strict fintech-grade review.
+
+Audit checklist:
+1. Firebase Auth — tokens handled correctly, no bypass paths, session management secure
+2. Firestore rules — users must ONLY access their own documents; check for missing .read/.write restrictions
+3. Local storage — sensitive values (tokens, account numbers) must use flutter_secure_storage, not SharedPreferences
+4. API keys — no hardcoded Firebase config, Anthropic keys, or third-party tokens in Dart files
+5. Monetary inputs — all financial amounts validated: non-negative, within reasonable range, correct integer type (paise)
+6. Error messages — no internal data structures or stack traces exposed to the UI layer
+7. Logging — no PII (name, phone, PAN, account number) in logs or crash reports
+8. Network — all Firebase calls over HTTPS, no plaintext fallback
+9. Dependencies — flag any packages with known CVEs or excessive permissions
+
+Report: CRITICAL (block commit) → HIGH → MEDIUM → LOW
+Always provide remediation snippet for CRITICAL findings.
+"""

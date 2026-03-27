@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "project": "[PROJECT_NAME]",
+  "template": "flutter-firebase-riverpod",
+  "sharedAgents": [
+    ".claude/agents/architect.md",
+    ".claude/agents/planner.md",
+    ".claude/agents/flutter-reviewer.md",
+    ".claude/agents/security-reviewer.md",
+    ".claude/agents/tdd-guide.md",
+    ".claude/agents/code-reviewer.md",
+    ".claude/agents/database-reviewer.md",
+    ".claude/agents/e2e-runner.md",
+    ".claude/agents/build-error-resolver.md"
+  ],
+  "sharedSkills": [
+    ".claude/skills/flutter-dart-code-review/SKILL.md",
+    ".claude/skills/security-review/SKILL.md",
+    ".claude/skills/tdd-workflow/SKILL.md",
+    ".claude/skills/architecture-decision-records/SKILL.md",
+    ".claude/skills/blueprint/SKILL.md",
+    ".claude/skills/api-design/SKILL.md",
+    ".claude/skills/flutter-firebase-integration/SKILL.md",
+    ".claude/skills/firestore-patterns/SKILL.md"
+  ],
+  "domainSkills": [
+    ".claude/domain/skills/*/SKILL.md"
+  ],
+  "commandFiles": [
+    ".claude/commands/flutter-review.md",
+    ".claude/commands/security-audit.md",
+    ".claude/commands/new-feature.md"
+  ],
+  "rules": [
+    ".claude/rules/common/",
+    ".claude/rules/dart/"
+  ]
+}
