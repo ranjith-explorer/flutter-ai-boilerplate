@@ -40,13 +40,19 @@ git clone https://github.com/YOUR_USERNAME/flutter-ai-boilerplate.git my-app
 cd my-app
 ```
 
-### 2. Replace placeholders in CLAUDE.md and AGENTS.md
+### 2. Replace placeholders in CLAUDE.md, AGENTS.md, and team config
 
 ```
 [PROJECT_NAME]        → Your app name
 [PROJECT_DESCRIPTION] → One-line description
 [TARGET_USERS]        → Who will use this app
 ```
+
+Files to update:
+- `CLAUDE.md` — main Claude Code guide
+- `AGENTS.md` — universal cross-agent instructions
+- `.claude/team/flutter-team-config.json` — team/project metadata
+- `pubspec.yaml` — `name` and `description` fields
 
 ### 3. Add your domain skills
 
